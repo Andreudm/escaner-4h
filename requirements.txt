@@ -1,0 +1,5 @@
+yfinance
+pandas>=2.1.0
+numpy
+streamlit
+tzdata
