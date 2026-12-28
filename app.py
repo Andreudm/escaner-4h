@@ -1,11 +1,12 @@
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="Escàner 4H · LSMA / ALMA + StochRSI",
+    page_title="Escàner 4H · LSMA / ALMA + StochRSI (EUR)",
     page_icon="📈",
     layout="wide",
 )
@@ -17,6 +18,14 @@ def carregar_dades():
         return None
     with open(DATA_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
+
+def assegurar_enllac_investing(df):
+    """Garanteix que cada fila tingui la columna Investing.com fins i tot amb un JSON antic."""
+    if "Investing.com" not in df.columns:
+        df["Investing.com"] = df["Ticker"].astype(str).apply(
+            lambda tk: f"https://es.investing.com/search/?q={quote(tk)}"
+        )
+    return df
 
 def estil_creu(val):
     estils = {
@@ -42,7 +51,15 @@ def estil_rsi(val):
         return "background-color: #D32F2F; color: white"
     return ""
 
-st.title("📈 Escàner Tècnic 4H · LSMA(89) / ALMA(233) + StochRSI")
+CONFIG_LINK_INV = {
+    "Investing.com": st.column_config.LinkColumn(
+        "Investing.com",
+        display_text="Obrir ↗",
+        help="Cerca l'actiu (en EUR / Xetra quan escau) a es.investing.com",
+    )
+}
+
+st.title("📈 Escàner Tècnic 4H en EUR · LSMA(89) / ALMA(233) + StochRSI")
 
 dades = carregar_dades()
 
@@ -72,6 +89,9 @@ with st.sidebar:
     if dades:
         st.caption(f"Darrera lectura: **{dades['actualitzat']}**")
         st.caption(f"Actius analitzats: **{dades['analitzats']} / {dades['total_actius']}**")
+        fx_ult = dades.get("fx_ultim", {})
+        if "USD" in fx_ult:
+            st.caption(f"EUR/USD aplicat: **{fx_ult['USD']:.4f}**")
 
     if st.button("🔄 Recalcular ara (~1–2 min)", use_container_width=True):
         import scanner
@@ -84,6 +104,10 @@ with st.sidebar:
 
 if dades is None:
     st.stop()
+
+divisa_base = dades.get("parametres", {}).get("divisa_base", "")
+simbol_preu = "€" if divisa_base.startswith("EUR") else ""
+fmt_preu = f"{simbol_preu}{{:.2f}}"
 
 df_creu_raw = pd.DataFrame(dades.get("creuaments", []))
 df_comp_raw = pd.DataFrame(dades.get("compressions", []))
@@ -105,6 +129,7 @@ with tab1:
         st.info("Cap actiu presenta actualment un creuament alcista dins de ±1%.")
     else:
         df_c = df_creu_raw.copy()
+        df_c = assegurar_enllac_investing(df_c)
         df_c = df_c[df_c["Categoria"].isin(cats_sel)]
         df_c = df_c[df_c["Estat 4H"].isin(estats_creu_sel)]
         df_c = df_c[df_c["Dist. %"].abs() <= max_dist_ui]
@@ -121,23 +146,36 @@ with tab1:
             df_c = df_c.reset_index(drop=True)
             df_c.index = df_c.index + 1
 
+            cols_c = [
+                "Categoria", "Ticker", "Empresa / ETF", "Investing.com",
+                "Preu", "Estat 4H", "LSMA(89)", "ALMA(233)", "Dist. %", "StochRSI",
+            ]
+            if "Divisa" in df_c.columns:
+                cols_c.insert(4, "Divisa")
+            df_c = df_c[cols_c]
+
             estil = (
                 df_c.style
                 .map(estil_creu, subset=["Estat 4H"])
                 .map(estil_rsi, subset=["StochRSI"])
                 .format({
-                    "Preu": "{:.2f}",
-                    "LSMA(89)": "{:.2f}",
-                    "ALMA(233)": "{:.2f}",
+                    "Preu": fmt_preu,
+                    "LSMA(89)": fmt_preu,
+                    "ALMA(233)": fmt_preu,
                     "Dist. %": "{:+.2f}%",
                     "StochRSI": "{:.1f}",
                 })
             )
-            st.dataframe(estil, use_container_width=True, height=min(600, 60 + 36 * len(df_c)))
+            st.dataframe(
+                estil,
+                use_container_width=True,
+                height=min(600, 60 + 36 * len(df_c)),
+                column_config=CONFIG_LINK_INV,
+            )
             st.download_button(
                 "⬇️ Descarregar CSV (Creuaments)",
                 df_c.to_csv(index=False).encode("utf-8"),
-                file_name="creuaments_alcistes_4h.csv",
+                file_name="creuaments_alcistes_4h_eur.csv",
                 mime="text/csv",
             )
 
@@ -146,6 +184,7 @@ with tab2:
         st.info("Cap actiu compleix actualment les tres condicions de compressió.")
     else:
         df_p = df_comp_raw.copy()
+        df_p = assegurar_enllac_investing(df_p)
         df_p = df_p[df_p["Categoria"].isin(cats_sel)]
         df_p = df_p[df_p["Situació Preu"].isin(sit_sel)]
         if cerca:
@@ -162,10 +201,12 @@ with tab2:
             df_p.index = df_p.index + 1
 
             cols_ordre = [
-                "Categoria", "Ticker", "Empresa / ETF", "Preu", "Situació Preu",
+                "Categoria", "Ticker", "Empresa / ETF", "Investing.com", "Preu", "Situació Preu",
                 "Màx SC 1", "Màx SC 2", "Mín SV 1", "Mín SV 2", "Rang %",
                 "Dist. Mitj. %", "StochRSI", "Data Màx 2", "Data Mín 2",
             ]
+            if "Divisa" in df_p.columns:
+                cols_ordre.insert(4, "Divisa")
             df_p = df_p[cols_ordre]
 
             estil_p = (
@@ -173,21 +214,26 @@ with tab2:
                 .map(estil_situacio, subset=["Situació Preu"])
                 .map(estil_rsi, subset=["StochRSI"])
                 .format({
-                    "Preu": "{:.2f}",
-                    "Màx SC 1": "{:.2f}",
-                    "Màx SC 2": "{:.2f}",
-                    "Mín SV 1": "{:.2f}",
-                    "Mín SV 2": "{:.2f}",
+                    "Preu": fmt_preu,
+                    "Màx SC 1": fmt_preu,
+                    "Màx SC 2": fmt_preu,
+                    "Mín SV 1": fmt_preu,
+                    "Mín SV 2": fmt_preu,
                     "Rang %": "{:.1f}%",
                     "Dist. Mitj. %": "{:+.2f}%",
                     "StochRSI": "{:.1f}",
                 })
             )
-            st.dataframe(estil_p, use_container_width=True, height=min(600, 60 + 36 * len(df_p)))
+            st.dataframe(
+                estil_p,
+                use_container_width=True,
+                height=min(600, 60 + 36 * len(df_p)),
+                column_config=CONFIG_LINK_INV,
+            )
             st.download_button(
                 "⬇️ Descarregar CSV (Compressions)",
                 df_p.to_csv(index=False).encode("utf-8"),
-                file_name="compressions_stochrsi_4h.csv",
+                file_name="compressions_stochrsi_4h_eur.csv",
                 mime="text/csv",
             )
 
@@ -195,6 +241,10 @@ with tab3:
     params = dades.get("parametres", {})
     st.markdown("**Paràmetres actius:**")
     st.write(params)
+    fx_ult = dades.get("fx_ultim", {})
+    if fx_ult:
+        st.markdown("**Darrers tipus de canvi (1 EUR = X):**")
+        st.write(fx_ult)
     sd = dades.get("sense_dades", [])
     if sd:
         st.markdown(f"**Actius sense prou historial 4H o no disponibles ({len(sd)}):**")
