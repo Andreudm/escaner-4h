@@ -1,6 +1,7 @@
 import json
 import logging
 from datetime import datetime
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -32,8 +33,17 @@ USAR_HIGH_LOW = True   # True: High/Low de l'espelma; False: Close
 
 OUTPUT_FILE   = "resultats.json"
 
+# Parells FX de Yahoo Finance (unitats de divisa per 1 EUR)
+FX_PAIRS = {
+    "USD": "EURUSD=X",
+    "GBP": "EURGBP=X",
+    "CHF": "EURCHF=X",
+    "DKK": "EURDKK=X",
+    "SEK": "EURSEK=X",
+}
+
 # ==========================================
-# 2. TOTS ELS 363 ACTIUS (BORSA PRINCIPAL PER A DADES 4H)
+# 2. TOTS ELS 363 ACTIUS (EUA UNIFICATS A NYSE/NASDAQ + CONVERSIÓ A EUR)
 # ==========================================
 ACTIUS_PER_CATEGORIA = {
     "INDEX": [
@@ -56,50 +66,108 @@ ACTIUS_PER_CATEGORIA = {
         "XAIX.DE", "EUDF.DE", "DFEN.DE", "SEC0.DE", "VVSM.DE"
     ],
     "XETRA MEGA CAP": [
-        "AAPL", "ABEA.DE", "ABEC.DE", "MSFT", "NVDA", "AMZN", "SPX1.DE", "1YD.DE",
-        "FB2A.DE", "TSLA", "BRYN.DE", "LLY.DE", "WMT.DE", "MU", "3V64.DE", "JPM",
-        "AMD.DE", "7DZ.DE", "JNJ.DE", "MA", "CSCO", "ASME.DE", "PTX.DE", "5AP.DE",
-        "CVX", "PG", "KO", "ORCL", "GCP.DE", "6MK.DE", "HD", "BAC.DE",
-        "INTC", "5UR.DE", "R6C0.DE", "NFLX", "CAT1.DE", "IBM.DE", "HSBA.L", "MS",
-        "OR.PA", "AMGN", "GS", "WFC", "SAP.DE", "AMAT", "LIN.DE", "DIS",
-        "SIE.DE", "VZ", "AHLA.DE", "GILD", "MCD", "IXD1.DE", "MC.PA", "PEP.DE",
+        "AAPL", "GOOGL", "GOOG", "MSFT", "NVDA", "AMZN", "SPX1.DE", "AVGO",
+        "META", "TSLA", "BRK-B", "LLY", "WMT", "MU", "V", "JPM",
+        "AMD", "XOM", "JNJ", "MA", "CSCO", "ASME.DE", "PLTR", "PANW",
+        "CVX", "PG", "KO", "ORCL", "GE", "MRK", "HD", "BAC",
+        "INTC", "RTX", "R6C0.DE", "NFLX", "CAT", "IBM", "HSBA.L", "MS",
+        "OR.PA", "AMGN", "GS", "WFC", "SAP.DE", "AMAT", "LIN", "DIS",
+        "SIE.DE", "VZ", "BABA", "GILD", "MCD", "IXD1.DE", "MC.PA", "PEP",
         "ALV.DE", "ABT", "TTE.PA", "AIR.DE", "QCOM", "DE", "NOVO-B.CO", "IBE.MC",
-        "SAN.MC", "T", "COP", "PFE.DE", "ABI.BR", "SU.PA", "DTE.DE", "LMT",
-        "UNV0.DE", "CRIN.DE", "RIO.L", "MO", "SAN.PA", "BA", "639.DE", "AIL.DE",
-        "BBVA.MC", "FOO.DE", "BATS.L", "ENR.DE", "SBUX", "2M6.DE", "BMY", "BP.L",
-        "BNP.PA", "ISP.MI", "ENEL.MI", "CS.PA", "0QF.DE", "GS71.DE", "MMM.DE"
+        "SAN.MC", "T", "COP", "PFE", "ABI.BR", "SU.PA", "DTE.DE", "LMT",
+        "UNV0.DE", "CRIN.DE", "RIO.L", "MO", "SAN.PA", "BA", "SPOT", "AIL.DE",
+        "BBVA.MC", "CRM", "BATS.L", "ENR.DE", "SBUX", "MDT", "BMY", "BP.L",
+        "BNP.PA", "ISP.MI", "ENEL.MI", "CS.PA", "MRNA", "GS71.DE", "MMM"
     ],
     "XETRA GRAN CAP": [
         "DWS.DE", "SY1.DE", "DHER.DE", "G1A.DE", "HAG.DE", "LHA.DE", "SPEA.DE", "FME.DE",
-        "33L.DE", "NDX1.DE", "CA.PA", "1SI.DE", "QIA.DE", "EVK.DE", "8TI.DE", "ANDR.VI",
+        "LULU", "NDX1.DE", "CA.PA", "SNAP", "QIA.DE", "EVK.DE", "8TI.DE", "ANDR.VI",
         "RNO.PA", "BNR.DE", "PAH3.DE", "EVD.DE", "HLE.DE", "RAA.DE", "UQA.VI", "DWNI.DE",
         "TKA.DE", "ZAL.DE", "NEM.DE", "G24.DE", "O5G.DE", "VOE.VI", "FRA.DE", "TKMS.DE",
         "1F80.DE", "H1W.DE", "NDA.DE", "FPE.DE", "FPE3.DE", "SHA0.DE", "IOS.DE", "SPG.DE",
         "UTDI.DE", "RRTL.DE", "BC8.DE", "OHB.DE", "NEX.PA", "LEG.DE", "NVJP.DE", "1U1.DE",
-        "INN1.DE", "2FE.DE", "MUV2.DE", "GM", "CL", "ENI.DE", "G.MI", "FDX.DE",
-        "MRK.DE", "3QD.DE", "DHL.DE", "ENGI.PA", "BARC.L", "DG.PA", "LLOY.L", "IFX.DE",
+        "INN1.DE", "2FE.DE", "MUV2.DE", "GM", "CL", "ENI.DE", "G.MI", "FDX",
+        "MRK.DE", "DDOG", "DHL.DE", "ENGI.PA", "BARC.L", "DG.PA", "LLOY.L", "IFX.DE",
         "DB1.DE", "SII.DE", "DBK.DE", "BAYN.DE", "ABR0.DE", "SHL.DE", "DGE.L", "EOAN.DE",
-        "GLE.PA", "OXY", "F", "NKE.DE", "FTE.DE", "2PP.DE", "NOKIA.HE", "P911.DE",
+        "GLE.PA", "OXY", "F", "NKE", "FTE.DE", "PYPL", "NOKIA.HE", "P911.DE",
         "ARRD.DE", "BN.PA", "RWE.DE", "BAS.DE", "8ZQ.DE", "NGL0.DE", "EBS.VI", "EBAY",
         "TCO0.DE", "3RB0.DE", "RHM.DE", "H6D0.DE", "BMW.DE", "TLX.DE", "MBG.DE", "CBK.DE",
         "DTG.DE", "HNR1.DE", "SGO.PA", "VODI.DE", "VOW3.DE", "VOW.DE", "IMB.L", "0VD.DE",
         "HEN.DE", "HEN3.DE", "ERCB.DE", "ERIC-A.ST", "AD.AS", "HEI.DE", "REP.DE", "FRE.DE",
-        "ZX6.DE", "RYA.IR", "ADS.DE", "690D.DE", "SMP0.DE", "7HP.DE", "KHNZ.DE", "HOT.DE",
-        "PHI1.DE", "VIE.PA", "1QZ.DE", "HM-B.ST", "HAL.DE", "VER.VI", "HLAG.DE", "OMV.VI",
+        "ZX6.DE", "RYA.IR", "ADS.DE", "690D.DE", "SMP0.DE", "HPQ", "KHC", "HOT.DE",
+        "PHI1.DE", "VIE.PA", "COIN", "HM-B.ST", "HAL", "VER.VI", "HLAG.DE", "OMV.VI",
         "VWSB.DE", "TEF.MC", "VTRS", "EBK.DE", "QS51.DE", "KGC", "RBI.VI", "22UA.DE",
-        "SRT3.DE", "SRT.DE", "8TRA.DE", "MTX.DE", "BEI.DE", "KBX.DE", "CON.DE", "GIS.DE",
+        "SRT3.DE", "SRT.DE", "8TRA.DE", "MTX.DE", "BEI.DE", "KBX.DE", "CON.DE", "GIS",
         "UN0.DE", "VNA.DE", "FSLR", "CBHD.DE"
     ],
     "XETRA MID CAP": [
         "AFR0.DE", "KGX.DE", "R3NK.DE", "WCH.DE", "TUI1.DE", "BION.SW", "AG1.DE", "AIXA.DE",
         "SIX3.DE", "SIX2.DE", "FIE.DE", "KRN.DE", "1SXP.DE", "FNTN.DE", "AMV0.DE", "SZG.DE",
-        "AFX.DE", "FTK.DE", "PUM.DE", "E0P.DE", "BOSS.DE", "ALI1.DE", "SAX.DE", "OBCK.DE",
+        "AFX.DE", "FTK.DE", "PUM.DE", "ENPH", "BOSS.DE", "ALI1.DE", "SAX.DE", "OBCK.DE",
         "TEG.DE", "SDF.DE", "CEC.DE", "SZU.DE", "POST.VI", "AT1.DE", "GBF.DE", "E3B.DE",
         "JUN3.DE", "JEN.DE", "MVV1.DE", "ELG.DE", "DRW8.DE", "DRW3.DE", "S92.DE", "KWS.DE",
         "TKCC.DE", "YSN.DE", "GIL.DE"
     ],
 }
 
+# Símbols originals dels CSVs d'Investing.com per cercar directament l'actiu (en EUR / Xetra quan escau)
+INVESTING_QUERY = {
+    "EXS1.DE": "EXS1.VI", "EXSA.DE": "EXSA.VI", "COCO.L": "0FHM.MU", "SOYB.L": "OD7Q.DE", "COFF.L": "OD7B.DE",
+    "SUGA.L": "OD7R.DE", "CORN.L": "OD7D.DE", "WEAT.L": "OD7S.DE", "AIGA.L": "OD7U.DE", "AIGE.L": "OD7W.DE",
+    "TTFW.L": "EGASG.DE", "NGAS.L": "OD7L.DE", "CRUD.L": "OD7F.DE", "BRNT.L": "OOEA.DE", "NRGT.DE": "NRGTG.DE",
+    "AIGI.L": "OD7Z.DE", "NICK.L": "OD7M.DE", "ALUM.L": "OD7A.DE", "COPA.L": "OD7C.DE", "PHPM.L": "VZLE.DE",
+    "PHAG.L": "VZLC.DE", "DFEN.DE": "DFENG.DE", "AAPL": "AAPL.DE", "GOOGL": "ABEA.DE", "GOOG": "ABECG.DE",
+    "MSFT": "MSFT.DE", "NVDA": "NVDA.DE", "AMZN": "AMZN.DE", "AVGO": "1YD.DE", "META": "FB2A.DE",
+    "TSLA": "TSLA.DE", "BRK-B": "BRKb.DE", "LLY": "LLY.DE", "WMT": "WMT.DE", "MU": "MU.DE",
+    "V": "Va.DE", "JPM": "JPM.DE", "AMD": "AMD.DE", "XOM": "7DZ.DE", "JNJ": "JNJ.DE",
+    "MA": "MA.DE", "CSCO": "CSCO.DE", "PLTR": "PTXG.DE", "PANW": "5AP.DE", "CVX": "CVX.DE",
+    "PG": "PG.DE", "KO": "KO.DE", "ORCL": "ORCL.DE", "GE": "GCP.DE", "MRK": "MRK.DE",
+    "HD": "HD.DE", "BAC": "BAC.DE", "INTC": "INTC.DE", "RTX": "5UR.DE", "NFLX": "NFLO.DE",
+    "CAT": "CAT1.DE", "IBM": "IBM.DE", "HSBA.L": "HSBA.DE", "MS": "MWD.DE", "OR.PA": "OREP.DE",
+    "AMGN": "AMGN.DE", "GS": "GS.DE", "WFC": "NOB.DE", "SAP.DE": "SAPG", "AMAT": "AMAT.DE",
+    "LIN": "LIN.DE", "DIS": "DIS.DE", "SIE.DE": "SIEGn", "VZ": "VZ.DE", "BABA": "AHLAy.DE",
+    "GILD": "GILD.DE", "MCD": "MCD.DE", "MC.PA": "LVMH.DE", "PEP": "PEP.DE", "ALV.DE": "ALVG",
+    "ABT": "ABT.DE", "TTE.PA": "TOTF.DE", "AIR.DE": "AIRG.DE", "QCOM": "QCOM.DE", "DE": "DE.DE",
+    "NOVO-B.CO": "NOVG.DE", "IBE.MC": "IBE.DE", "SAN.MC": "SAN.DE", "T": "T.DE", "COP": "COP.DE",
+    "PFE": "PFE.DE", "ABI.BR": "ABI.DE", "SU.PA": "SCHN.DE", "DTE.DE": "DTEGn", "LMT": "LMT.DE",
+    "CRIN.DE": "CRIG.DE", "RIO.L": "RIO.DE", "MO": "MO.DE", "SAN.PA": "SASY.DE", "BA": "BA.DE",
+    "SPOT": "639.DE", "BBVA.MC": "BBVA.DE", "CRM": "FOO.DE", "BATS.L": "BATS.DE", "ENR.DE": "ENR1n",
+    "SBUX": "SBUX.DE", "MDT": "2M6.DE", "BMY": "BMY.DE", "BP.L": "BP.DE", "BNP.PA": "BNPP.DE",
+    "ISP.MI": "ISP.DE", "ENEL.MI": "ENEI.DE", "CS.PA": "AXAF.DE", "MRNA": "0QF.DE", "MMM": "MMM.DE",
+    "DWS.DE": "DWSG", "SY1.DE": "SY1G", "DHER.DE": "DHER", "G1A.DE": "G1AG", "HAG.DE": "HAGG.DE",
+    "LHA.DE": "LHAG", "FME.DE": "FMEG", "LULU": "33L.DE", "NDX1.DE": "NDXG", "CA.PA": "CARR.DE",
+    "SNAP": "1SI.DE", "QIA.DE": "QIA", "EVK.DE": "EVKn", "ANDR.VI": "ANDR.DE", "RNO.PA": "RENA.DE",
+    "BNR.DE": "BNRGn", "PAH3.DE": "PSHG_p", "EVD.DE": "EVDG", "RAA.DE": "RAAG", "UQA.VI": "UNIQ.DE",
+    "DWNI.DE": "DWNG", "TKA.DE": "TKAG", "ZAL.DE": "ZALG", "NEM.DE": "NEKG.DE", "G24.DE": "G24n",
+    "VOE.VI": "VOES.DE", "FRA.DE": "FRAG", "NDA.DE": "NAFG", "FPE.DE": "FPEn.DE", "FPE3.DE": "FPE3_p",
+    "SHA0.DE": "SHA0n.DE", "IOS.DE": "IOSn.DE", "SPG.DE": "SPGG.DE", "UTDI.DE": "UTDI", "RRTL.DE": "RRTL",
+    "BC8.DE": "BC8G", "OHB.DE": "OHBG.DE", "NEX.PA": "NEXS.DE", "LEG.DE": "LEGn", "MUV2.DE": "MUVGn",
+    "GM": "GMC.DE", "CL": "CL.DE", "G.MI": "GASI.DE", "FDX": "FDX.DE", "MRK.DE": "MRCG",
+    "DDOG": "3QD.DE", "DHL.DE": "DHLn", "ENGI.PA": "GSZ.DE", "BARC.L": "BARC.DE", "DG.PA": "SGEF.DE",
+    "LLOY.L": "LLOY.DE", "IFX.DE": "IFXGn", "DB1.DE": "DB1Gn", "SII.DE": "SIIG.DE", "DBK.DE": "DBKGn",
+    "BAYN.DE": "BAYGn", "SHL.DE": "SHLG", "DGE.L": "DGE.DE", "EOAN.DE": "EONGn", "GLE.PA": "SOGN.DE",
+    "OXY": "OXY.DE", "F": "F.DE", "NKE": "NKE.DE", "PYPL": "2PP.DE", "NOKIA.HE": "NOKS.DE",
+    "P911.DE": "P911_p.DE", "BN.PA": "DANO.DE", "RWE.DE": "RWEG", "BAS.DE": "BASFn", "EBS.VI": "ERST.DE",
+    "EBAY": "EBAY.DE", "RHM.DE": "RHMG", "BMW.DE": "BMWG", "TLX.DE": "TLXGn", "MBG.DE": "MBGn",
+    "CBK.DE": "CBKG", "DTG.DE": "DTGGe", "HNR1.DE": "HNRGn", "SGO.PA": "SGOB.DE", "VOW3.DE": "VOWG_p",
+    "VOW.DE": "VOWG", "IMB.L": "IMT.DE", "HEN.DE": "HNKG", "HEN3.DE": "HNKG_p", "ERCB.DE": "ERICb.DE",
+    "ERIC-A.ST": "ERICa.DE", "AD.AS": "AHOG.DE", "HEI.DE": "HEIG", "FRE.DE": "FREn", "RYA.IR": "RYA.DE",
+    "ADS.DE": "ADSGn", "HPQ": "7HP.DE", "KHC": "KHNZ.DE", "HOT.DE": "HOTG", "VIE.PA": "VIE.DE",
+    "COIN": "1QZ.DE", "HM-B.ST": "HEMS.DE", "HAL": "HAL.DE", "VER.VI": "VERB.DE", "HLAG.DE": "HLAG",
+    "OMV.VI": "OMVV.DE", "TEF.MC": "TEF.DE", "VTRS": "VIA1.DE", "EBK.DE": "EBKG.DE", "KGC": "KGC.DE",
+    "RBI.VI": "RBIV.DE", "22UA.DE": "22UAy.DE", "SRT3.DE": "SATG_p.DE", "SRT.DE": "SATG.DE", "MTX.DE": "MTXGn",
+    "BEI.DE": "BEIG", "KBX.DE": "KBX", "CON.DE": "CONG", "GIS": "GIS.DE", "UN0.DE": "UN0k",
+    "VNA.DE": "VNAn", "FSLR": "FSLR.DE", "KGX.DE": "KGX", "WCH.DE": "WCHG", "TUI1.DE": "TUI1n",
+    "BION.SW": "BIONn.DE", "AG1.DE": "AG1G.DE", "AIXA.DE": "AIXGn", "SIX3.DE": "SIXG_p.DE", "SIX2.DE": "SIXG",
+    "FIE.DE": "FIEG", "KRN.DE": "KRNG", "FNTN.DE": "FNTGn", "AMV0.DE": "AMV0n.DE", "SZG.DE": "SZGG",
+    "AFX.DE": "AFXG.DE", "FTK.DE": "FTKn", "PUM.DE": "PUMG", "ENPH": "E0P.DE", "BOSS.DE": "BOSSn",
+    "SAX.DE": "SAXG", "TEG.DE": "TEGG", "SDF.DE": "SDFGn", "CEC.DE": "CECG", "SZU.DE": "SZUG",
+    "POST.VI": "POST.DE", "GBF.DE": "GBFG", "JUN3.DE": "JUNG_p", "JEN.DE": "JENGn", "MVV1.DE": "MVVGn.DE",
+    "ELG.DE": "ELGG", "DRW8.DE": "DRWG.DE", "DRW3.DE": "DRWG_p.DE", "S92.DE": "S92G", "KWS.DE": "KWSG.DE",
+    "YSN.DE": "YSNG.DE", "GIL.DE": "GILG"
+}
+
+# Rescat secundari per a matèries primes (futurs subjacents) i borses europees alternatives
 FALLBACK_ALT = {
     "COCO.L": "CC=F", "SOYB.L": "ZS=F", "COFF.L": "KC=F", "SUGA.L": "SB=F",
     "CORN.L": "ZC=F", "WEAT.L": "ZW=F", "NGAS.L": "NG=F", "CRUD.L": "CL=F",
@@ -109,16 +177,121 @@ FALLBACK_ALT = {
     "ANDR.VI": "ANDR.F", "UQA.VI": "UQA.F", "VOE.VI": "VOE.F",
     "EBS.VI": "EBS.F", "RBI.VI": "RBI.F", "OMV.VI": "OMV.F",
     "VER.VI": "VER.F", "POST.VI": "POST.F",
-    "ABEA.DE": "GOOGL", "ABEC.DE": "GOOG", "FB2A.DE": "META", "BRYN.DE": "BRK-B",
-    "LLY.DE": "LLY", "WMT.DE": "WMT", "3V64.DE": "V", "AMD.DE": "AMD",
-    "JNJ.DE": "JNJ", "PTX.DE": "PLTR", "5AP.DE": "PANW", "6MK.DE": "MRK",
-    "BAC.DE": "BAC", "IBM.DE": "IBM", "LIN.DE": "LIN", "PEP.DE": "PEP",
-    "PFE.DE": "PFE", "MMM.DE": "MMM", "FDX.DE": "FDX", "NKE.DE": "NKE",
-    "2PP.DE": "PYPL", "HAL.DE": "HAL", "GIS.DE": "GIS",
 }
 
+def url_investing(tk_orig):
+    q = INVESTING_QUERY.get(tk_orig, tk_orig)
+    return f"https://es.investing.com/search/?q={quote(q)}"
+
 # ==========================================
-# 3. FUNCIONS MATEMÀTIQUES I INDICADORS
+# 3. GESTIÓ DE DIVISES I CONVERSIÓ A EUROS
+# ==========================================
+def descarregar_fx():
+    """Descarrega sèries 1H de tipus de canvi EUR/XXX (700 dies)."""
+    fx_map = {}
+    symbols = list(FX_PAIRS.values())
+    try:
+        data = yf.download(
+            symbols, period="700d", interval="1h",
+            group_by="ticker", auto_adjust=False, threads=True, progress=False
+        )
+        if data.empty:
+            return fx_map
+        es_multi = isinstance(data.columns, pd.MultiIndex)
+        for div, sym in FX_PAIRS.items():
+            try:
+                sub = data[sym] if (es_multi and sym in data.columns.get_level_values(0)) else (data if not es_multi else None)
+                if sub is not None and "Close" in sub.columns:
+                    s = sub["Close"].dropna()
+                    if not s.empty:
+                        fx_map[div] = s
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return fx_map
+
+def obtenir_divisa(tk, cache):
+    """Determina la divisa de cotització evitant peticions innecessàries per a borses conegudes."""
+    if tk in cache:
+        return cache[tk]
+
+    eur_suffixes = (".DE", ".PA", ".MI", ".MC", ".AS", ".BR", ".VI", ".HE", ".IR", ".F")
+    if tk.endswith(eur_suffixes):
+        div = "EUR"
+    elif tk.endswith(".CO"):
+        div = "DKK"
+    elif tk.endswith(".ST"):
+        div = "SEK"
+    elif tk.endswith(".SW"):
+        div = "CHF"
+    elif "." not in tk or tk.endswith("=F"):
+        div = "USD"
+    else:
+        div = "EUR" if tk.endswith(".SG") else "USD"
+        try:
+            t_obj = yf.Ticker(tk)
+            meta = t_obj.get_history_metadata() or {}
+            detected = meta.get("currency")
+            if not detected:
+                info = t_obj.info or {}
+                detected = info.get("currency")
+            if detected:
+                div = str(detected).strip()
+        except Exception:
+            pass
+
+    cache[tk] = div
+    return div
+
+def convertir_ohlc_a_eur(df_1h, divisa, fx_map):
+    """
+    Converteix tota la sèrie OHLC 1H a EUR abans de muntar les espelmes de 4H i calcular indicadors.
+    Divideix O/H/L/C per la mateixa taxa horària EUR/XXX per preservar la geometria de cada espelma.
+    """
+    if divisa == "EUR":
+        return df_1h, "EUR"
+
+    factor_escala = 1.0
+    div_norm = divisa
+    if divisa in ("GBp", "GBX", "GBx"):
+        factor_escala = 0.01
+        div_norm = "GBP"
+
+    fx_s = fx_map.get(div_norm)
+    if fx_s is None or fx_s.empty:
+        return df_1h, f"{divisa} (sense FX)"
+
+    out = df_1h.copy()
+    idx_utc = pd.to_datetime(out.index, utc=True).astype("datetime64[ns, UTC]")
+    fx_idx_utc = pd.to_datetime(fx_s.index, utc=True).astype("datetime64[ns, UTC]")
+
+    left = pd.DataFrame({"ts": idx_utc, "_pos": np.arange(len(out))}).sort_values("ts")
+    right = (
+        pd.DataFrame({"ts": fx_idx_utc, "fx": pd.to_numeric(fx_s.to_numpy(), errors="coerce")})
+        .dropna()
+        .drop_duplicates(subset=["ts"], keep="last")
+        .sort_values("ts")
+    )
+    if right.empty:
+        return df_1h, f"{divisa} (sense FX)"
+
+    merged = pd.merge_asof(left, right, on="ts", direction="backward")
+    merged["fx"] = merged["fx"].bfill().fillna(float(right["fx"].iloc[0]))
+    merged = merged.sort_values("_pos")
+    rates = merged["fx"].to_numpy(dtype=float)
+
+    if np.any(np.isnan(rates)) or np.any(rates <= 0):
+        return df_1h, f"{divisa} (sense FX)"
+
+    for col in ("Open", "High", "Low", "Close"):
+        if col in out.columns:
+            out[col] = (out[col].to_numpy(dtype=float) * factor_escala) / rates
+
+    return out, f"{divisa}→EUR"
+
+# ==========================================
+# 4. FUNCIONS MATEMÀTIQUES I INDICADORS
 # ==========================================
 def calc_lsma(series, length=89, offset=0):
     arr = series.to_numpy(dtype=float)
@@ -210,12 +383,15 @@ def obtenir_nom(tk, cache):
     cache[tk] = nom
     return nom
 
-def avaluar_actiu(tk_mostra, cat, df_1h, nom_cache):
-    """Avalua un sol actiu en 4H per a tots dos escàners d'una sola passada."""
+def avaluar_actiu(tk_mostra, tk_orig, cat, df_1h, nom_cache, divisa_cache, fx_map):
+    """Avalua un sol actiu en EUR i temporalitat 4H per a tots dos escàners d'una sola passada."""
     if df_1h.empty or len(df_1h) < 300:
         return None, None, False
 
-    df_4h = df_1h.resample("4h", origin="start_day").agg({
+    divisa = obtenir_divisa(tk_mostra, divisa_cache)
+    df_1h_eur, etq_div = convertir_ohlc_a_eur(df_1h, divisa, fx_map)
+
+    df_4h = df_1h_eur.resample("4h", origin="start_day").agg({
         "Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"
     }).dropna()
 
@@ -238,6 +414,8 @@ def avaluar_actiu(tk_mostra, cat, df_1h, nom_cache):
     dist       = ((l - a) / a) * 100.0
     dist_prev  = ((l_prev - a_prev) / a_prev) * 100.0
     dist_prev3 = ((l_prev3 - a_prev3) / a_prev3) * 100.0
+
+    enllac_inv = url_investing(tk_orig)
 
     # --- ESCÀNER 1: CREUAMENT ALCISTA (+-1%) ---
     res_creu = None
@@ -268,6 +446,8 @@ def avaluar_actiu(tk_mostra, cat, df_1h, nom_cache):
                     "Categoria": cat,
                     "Ticker": tk_mostra,
                     "Empresa / ETF": obtenir_nom(tk_mostra, nom_cache),
+                    "Investing.com": enllac_inv,
+                    "Divisa": etq_div,
                     "Preu": round(c, 2),
                     "Estat 4H": estat,
                     "LSMA(89)": round(l, 2),
@@ -300,6 +480,8 @@ def avaluar_actiu(tk_mostra, cat, df_1h, nom_cache):
                     "Categoria": cat,
                     "Ticker": tk_mostra,
                     "Empresa / ETF": obtenir_nom(tk_mostra, nom_cache),
+                    "Investing.com": enllac_inv,
+                    "Divisa": etq_div,
                     "Preu": round(c, 2),
                     "Situació Preu": situacio,
                     "Màx SC 1": round(max_sc_1, 2),
@@ -316,7 +498,7 @@ def avaluar_actiu(tk_mostra, cat, df_1h, nom_cache):
     return res_creu, res_comp, True
 
 # ==========================================
-# 4. EXECUCIÓ PRINCIPAL I EXPORTACIÓ A JSON
+# 5. EXECUCIÓ PRINCIPAL I EXPORTACIÓ A JSON
 # ==========================================
 def executar_escaneig(progress_callback=None):
     tickers = []
@@ -326,10 +508,15 @@ def executar_escaneig(progress_callback=None):
             tickers.append(tk)
             ticker_a_cat[tk] = cat
 
+    if progress_callback:
+        progress_callback(0.05, "Descarregant tipus de canvi horaris (FX → EUR)...")
+    fx_map = descarregar_fx()
+
     creuaments = []
     compressions = []
     sense_dades = []
     nom_cache = {}
+    divisa_cache = {}
     analitzats = 0
     batch_size = 40
     total_batches = (len(tickers) + batch_size - 1) // batch_size
@@ -337,7 +524,7 @@ def executar_escaneig(progress_callback=None):
     for b_idx, i in enumerate(range(0, len(tickers), batch_size)):
         batch = tickers[i:i + batch_size]
         if progress_callback:
-            progress_callback((b_idx + 0.2) / (total_batches + 1), f"Descarregant bloc {b_idx + 1}/{total_batches}...")
+            progress_callback(0.1 + 0.8 * (b_idx / total_batches), f"Descarregant bloc {b_idx + 1}/{total_batches}...")
         try:
             data = yf.download(
                 batch, period="700d", interval="1h",
@@ -362,7 +549,7 @@ def executar_escaneig(progress_callback=None):
                 else:
                     df_1h = data.dropna(how="all")
 
-                r_creu, r_comp, ok = avaluar_actiu(tk, ticker_a_cat[tk], df_1h, nom_cache)
+                r_creu, r_comp, ok = avaluar_actiu(tk, tk, ticker_a_cat[tk], df_1h, nom_cache, divisa_cache, fx_map)
                 if ok:
                     analitzats += 1
                     if r_creu:
@@ -380,7 +567,7 @@ def executar_escaneig(progress_callback=None):
 
     if pendents_alt:
         if progress_callback:
-            progress_callback(total_batches / (total_batches + 1), "Verificant codis alternatius...")
+            progress_callback(0.92, "Verificant codis alternatius...")
         alt_batch = list(dict.fromkeys([u for _, u in pendents_alt]))
         try:
             data_alt = yf.download(
@@ -399,7 +586,7 @@ def executar_escaneig(progress_callback=None):
                         else:
                             df_1h = data_alt.dropna(how="all")
 
-                        r_creu, r_comp, ok = avaluar_actiu(tk_alt, ticker_a_cat[tk_orig], df_1h, nom_cache)
+                        r_creu, r_comp, ok = avaluar_actiu(tk_alt, tk_orig, ticker_a_cat[tk_orig], df_1h, nom_cache, divisa_cache, fx_map)
                         if ok:
                             analitzats += 1
                             if r_creu:
@@ -425,13 +612,17 @@ def executar_escaneig(progress_callback=None):
         r.pop("Prio", None)
 
     ara = datetime.now(ZoneInfo("Europe/Madrid")).strftime("%d/%m/%Y %H:%M (%Z)")
+    fx_resum = {div: round(float(s.iloc[-1]), 4) for div, s in fx_map.items()}
 
     payload = {
         "actualitzat": ara,
         "total_actius": len(tickers),
         "analitzats": analitzats,
         "sense_dades": sorted(set(no_recuperats)),
+        "fx_ultim": fx_resum,
         "parametres": {
+            "divisa_base": "EUR (conversió horària OHLC)",
+            "accions_eua": "Unificades a NYSE/Nasdaq (convertides a EUR)",
             "lsma": f"LSMA({LSMA_LEN}, {LSMA_OFF})",
             "alma": f"ALMA({ALMA_LEN}, {ALMA_OFF}, {ALMA_SIGMA})",
             "stoch_rsi": f"StochRSI({RSI_LEN}, {STOCH_LEN}, {SMOOTH_K})",
@@ -451,9 +642,10 @@ def executar_escaneig(progress_callback=None):
     return payload
 
 if __name__ == "__main__":
-    print("Executant escàner unificat 4H (363 actius)...")
+    print("Executant escàner unificat 4H en EUR (363 actius, EUA unificats a NYSE/Nasdaq)...")
     res = executar_escaneig()
     print(f"Fet! Actualitzat: {res['actualitzat']}")
+    print(f"Tipus de canvi utilitzats: {res['fx_ultim']}")
     print(f"Analitzats: {res['analitzats']} / {res['total_actius']}")
     print(f"Creuaments alcistes (±{MAX_DIST_PCT}%): {len(res['creuaments'])}")
     print(f"Compressions StochRSI: {len(res['compressions'])}")
