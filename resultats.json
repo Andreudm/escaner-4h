@@ -1,5 +1,5 @@
 {
-  "actualitzat": "28/12/2026 18:58 (CET)",
+  "actualitzat": "28/12/2026 22:54 (CET)",
   "total_actius": 363,
   "analitzats": 356,
   "sense_dades": [
@@ -13,10 +13,10 @@
   ],
   "fx_ultim": {
     "USD": 1.0671,
-    "GBP": 0.836,
-    "CHF": 0.9228,
-    "DKK": 7.4756,
-    "SEK": 11.2164
+    "GBP": 0.8351,
+    "CHF": 0.9229,
+    "DKK": 7.4757,
+    "SEK": 11.2086
   },
   "parametres": {
     "divisa_base": "EUR (conversió horària OHLC)",
@@ -29,19 +29,6 @@
   },
   "creuaments": [
     {
-      "Categoria": "XETRA MEGA CAP",
-      "Ticker": "DE",
-      "Empresa / ETF": "Deere & Company",
-      "Investing.com": "https://es.investing.com/search/?q=DE.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 598.44,
-      "Estat 4H": "★ COMPRA (Post-creu)",
-      "LSMA(89)": 588.54,
-      "ALMA(233)": 586.73,
-      "Dist. %": 0.31,
-      "StochRSI": 56.9
-    },
-    {
       "Categoria": "INDEX",
       "Ticker": "ZPRR.DE",
       "Empresa / ETF": "SPDR Russell2000US.S.Cap U.ETFR",
@@ -53,6 +40,19 @@
       "ALMA(233)": 73.07,
       "Dist. %": 0.4,
       "StochRSI": 66.1
+    },
+    {
+      "Categoria": "XETRA MEGA CAP",
+      "Ticker": "DE",
+      "Empresa / ETF": "Deere & Company",
+      "Investing.com": "https://es.investing.com/search/?q=DE.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 598.93,
+      "Estat 4H": "★ COMPRA (Post-creu)",
+      "LSMA(89)": 589.63,
+      "ALMA(233)": 586.93,
+      "Dist. %": 0.46,
+      "StochRSI": 59.0
     },
     {
       "Categoria": "INDEX",
@@ -81,19 +81,6 @@
       "StochRSI": 59.8
     },
     {
-      "Categoria": "XETRA MEGA CAP",
-      "Ticker": "COP",
-      "Empresa / ETF": "ConocoPhillips",
-      "Investing.com": "https://es.investing.com/search/?q=COP.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 128.65,
-      "Estat 4H": "CREU ALCISTA ▲",
-      "LSMA(89)": 122.25,
-      "ALMA(233)": 122.1,
-      "Dist. %": 0.12,
-      "StochRSI": 81.3
-    },
-    {
       "Categoria": "INDEX",
       "Ticker": "SXRU.DE",
       "Empresa / ETF": "iShsVII-DJ Indl Average U.ETF R",
@@ -118,6 +105,19 @@
       "ALMA(233)": 1.72,
       "Dist. %": 0.23,
       "StochRSI": 91.0
+    },
+    {
+      "Categoria": "XETRA MEGA CAP",
+      "Ticker": "COP",
+      "Empresa / ETF": "ConocoPhillips",
+      "Investing.com": "https://es.investing.com/search/?q=COP.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 128.98,
+      "Estat 4H": "CREU ALCISTA ▲",
+      "LSMA(89)": 122.52,
+      "ALMA(233)": 122.19,
+      "Dist. %": 0.27,
+      "StochRSI": 83.9
     },
     {
       "Categoria": "XETRA MEGA CAP",
@@ -211,6 +211,19 @@
       "StochRSI": 91.5
     },
     {
+      "Categoria": "XETRA MEGA CAP",
+      "Ticker": "MRK",
+      "Empresa / ETF": "Merck & Company, Inc.",
+      "Investing.com": "https://es.investing.com/search/?q=MRK.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 129.58,
+      "Estat 4H": "PRE-CREU ▲",
+      "LSMA(89)": 128.92,
+      "ALMA(233)": 129.07,
+      "Dist. %": -0.12,
+      "StochRSI": 40.4
+    },
+    {
       "Categoria": "INDEX",
       "Ticker": "EUNL.DE",
       "Empresa / ETF": "iShsIII-Core MSCI World U.ETF R",
@@ -251,16 +264,16 @@
     },
     {
       "Categoria": "XETRA MEGA CAP",
-      "Ticker": "MRK",
-      "Empresa / ETF": "Merck & Company, Inc.",
-      "Investing.com": "https://es.investing.com/search/?q=MRK.DE",
+      "Ticker": "MDT",
+      "Empresa / ETF": "Medtronic plc.",
+      "Investing.com": "https://es.investing.com/search/?q=2M6.DE",
       "Divisa": "USD→EUR",
-      "Preu": 129.72,
+      "Preu": 87.71,
       "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 128.79,
-      "ALMA(233)": 129.02,
-      "Dist. %": -0.18,
-      "StochRSI": 38.0
+      "LSMA(89)": 85.19,
+      "ALMA(233)": 85.39,
+      "Dist. %": -0.23,
+      "StochRSI": 69.6
     },
     {
       "Categoria": "MATÈRIES PRIMES",
@@ -277,16 +290,16 @@
     },
     {
       "Categoria": "XETRA MEGA CAP",
-      "Ticker": "MDT",
-      "Empresa / ETF": "Medtronic plc.",
-      "Investing.com": "https://es.investing.com/search/?q=2M6.DE",
+      "Ticker": "CVX",
+      "Empresa / ETF": "Chevron Corporation",
+      "Investing.com": "https://es.investing.com/search/?q=CVX.DE",
       "Divisa": "USD→EUR",
-      "Preu": 88.35,
+      "Preu": 199.83,
       "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 85.14,
-      "ALMA(233)": 85.34,
-      "Dist. %": -0.24,
-      "StochRSI": 67.0
+      "LSMA(89)": 189.85,
+      "ALMA(233)": 190.45,
+      "Dist. %": -0.31,
+      "StochRSI": 86.3
     },
     {
       "Categoria": "TEMÀTICS",
@@ -322,7 +335,7 @@
       "Divisa": "EUR",
       "Preu": 137.94,
       "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 131.07,
+      "LSMA(89)": 131.06,
       "ALMA(233)": 131.6,
       "Dist. %": -0.4,
       "StochRSI": 98.2
@@ -339,19 +352,6 @@
       "ALMA(233)": 731.24,
       "Dist. %": -0.49,
       "StochRSI": 97.7
-    },
-    {
-      "Categoria": "XETRA MEGA CAP",
-      "Ticker": "CVX",
-      "Empresa / ETF": "Chevron Corporation",
-      "Investing.com": "https://es.investing.com/search/?q=CVX.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 199.23,
-      "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 189.39,
-      "ALMA(233)": 190.33,
-      "Dist. %": -0.49,
-      "StochRSI": 83.3
     },
     {
       "Categoria": "SECTORIALS",
@@ -376,7 +376,7 @@
       "Estat 4H": "PRE-CREU ▲",
       "LSMA(89)": 167.73,
       "ALMA(233)": 168.65,
-      "Dist. %": -0.54,
+      "Dist. %": -0.55,
       "StochRSI": 96.9
     },
     {
@@ -400,8 +400,8 @@
       "Divisa": "EUR",
       "Preu": 58.86,
       "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 57.55,
-      "ALMA(233)": 57.98,
+      "LSMA(89)": 57.54,
+      "ALMA(233)": 57.97,
       "Dist. %": -0.74,
       "StochRSI": 53.3
     },
@@ -464,7 +464,7 @@
       "Divisa": "EUR",
       "Preu": 12.46,
       "Situació Preu": "Trencant ↑",
-      "Màx SC 1": 14.1,
+      "Màx SC 1": 14.62,
       "Màx SC 2": 12.23,
       "Mín SV 1": 10.19,
       "Mín SV 2": 11.06,
@@ -473,6 +473,24 @@
       "StochRSI": 41.2,
       "Data Màx 2": "10/11/26",
       "Data Mín 2": "23/11/26"
+    },
+    {
+      "Categoria": "INDEX",
+      "Ticker": "EXSA.DE",
+      "Empresa / ETF": "iSh.STOXX Europe 600 U.ETF DE I",
+      "Investing.com": "https://es.investing.com/search/?q=EXSA.VI",
+      "Divisa": "EUR",
+      "Preu": 65.68,
+      "Situació Preu": "Dins compressió",
+      "Màx SC 1": 66.23,
+      "Màx SC 2": 66.06,
+      "Mín SV 1": 55.39,
+      "Mín SV 2": 62.27,
+      "Rang %": 5.77,
+      "Dist. Mitj. %": 0.53,
+      "StochRSI": 78.1,
+      "Data Màx 2": "16/11/26",
+      "Data Mín 2": "15/09/26"
     },
     {
       "Categoria": "XETRA GRAN CAP",
@@ -488,7 +506,7 @@
       "Mín SV 2": 599.0,
       "Rang %": 8.23,
       "Dist. Mitj. %": 2.46,
-      "StochRSI": 54.0,
+      "StochRSI": 54.1,
       "Data Màx 2": "07/12/26",
       "Data Mín 2": "20/11/26"
     },
@@ -511,38 +529,20 @@
       "Data Mín 2": "18/09/26"
     },
     {
-      "Categoria": "XETRA GRAN CAP",
-      "Ticker": "RWE.DE",
-      "Empresa / ETF": "RWE AG I",
-      "Investing.com": "https://es.investing.com/search/?q=RWEG",
-      "Divisa": "EUR",
-      "Preu": 60.86,
-      "Situació Preu": "Dins compressió",
-      "Màx SC 1": 62.0,
-      "Màx SC 2": 60.96,
-      "Mín SV 1": 54.28,
-      "Mín SV 2": 54.52,
-      "Rang %": 10.58,
-      "Dist. Mitj. %": 2.74,
-      "StochRSI": 61.9,
-      "Data Màx 2": "23/09/26",
-      "Data Mín 2": "23/10/26"
-    },
-    {
       "Categoria": "XETRA MEGA CAP",
       "Ticker": "DE",
       "Empresa / ETF": "Deere & Company",
       "Investing.com": "https://es.investing.com/search/?q=DE.DE",
       "Divisa": "USD→EUR",
-      "Preu": 598.44,
+      "Preu": 598.93,
       "Situació Preu": "Dins compressió",
       "Màx SC 1": 632.58,
       "Màx SC 2": 630.91,
       "Mín SV 1": 495.95,
       "Mín SV 2": 559.35,
-      "Rang %": 11.96,
-      "Dist. Mitj. %": 0.31,
-      "StochRSI": 56.9,
+      "Rang %": 11.95,
+      "Dist. Mitj. %": 0.46,
+      "StochRSI": 59.0,
       "Data Màx 2": "12/11/26",
       "Data Mín 2": "19/10/26"
     },
