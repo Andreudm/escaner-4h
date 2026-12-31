@@ -1,5 +1,5 @@
 {
-  "actualitzat": "31/12/2026 18:57 (CET)",
+  "actualitzat": "31/12/2026 22:52 (CET)",
   "total_actius": 363,
   "analitzats": 356,
   "sense_dades": [
@@ -13,10 +13,9 @@
   ],
   "fx_ultim": {
     "USD": 1.0545,
-    "GBP": 0.832,
-    "CHF": 0.9216,
-    "DKK": 7.4757,
-    "SEK": 11.2342
+    "GBP": 0.8321,
+    "DKK": 7.4753,
+    "SEK": 11.227
   },
   "parametres": {
     "divisa_base": "EUR (conversió horària OHLC)",
@@ -47,12 +46,12 @@
       "Empresa / ETF": "Medtronic plc.",
       "Investing.com": "https://es.investing.com/search/?q=2M6.DE",
       "Divisa": "USD→EUR",
-      "Preu": 87.56,
+      "Preu": 87.88,
       "Estat 4H": "★ COMPRA (Post-creu)",
-      "LSMA(89)": 86.02,
-      "ALMA(233)": 85.78,
-      "Dist. %": 0.28,
-      "StochRSI": 77.0
+      "LSMA(89)": 86.15,
+      "ALMA(233)": 85.82,
+      "Dist. %": 0.38,
+      "StochRSI": 77.1
     },
     {
       "Categoria": "SECTORIALS",
@@ -120,19 +119,6 @@
       "StochRSI": 92.7
     },
     {
-      "Categoria": "XETRA MEGA CAP",
-      "Ticker": "NFLX",
-      "Empresa / ETF": "Netflix, Inc.",
-      "Investing.com": "https://es.investing.com/search/?q=NFLO.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 58.45,
-      "Estat 4H": "CREU ALCISTA ▲",
-      "LSMA(89)": 59.45,
-      "ALMA(233)": 59.24,
-      "Dist. %": 0.34,
-      "StochRSI": 75.6
-    },
-    {
       "Categoria": "INDEX",
       "Ticker": "VWCE.DE",
       "Empresa / ETF": "Vanguard FTSE All-World U.ETF R",
@@ -157,6 +143,19 @@
       "ALMA(233)": 731.47,
       "Dist. %": 0.61,
       "StochRSI": 98.1
+    },
+    {
+      "Categoria": "XETRA MEGA CAP",
+      "Ticker": "NFLX",
+      "Empresa / ETF": "Netflix, Inc.",
+      "Investing.com": "https://es.investing.com/search/?q=NFLO.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 59.14,
+      "Estat 4H": "CREU ALCISTA ▲",
+      "LSMA(89)": 59.57,
+      "ALMA(233)": 59.19,
+      "Dist. %": 0.63,
+      "StochRSI": 73.6
     },
     {
       "Categoria": "SECTORIALS",
@@ -190,12 +189,12 @@
       "Empresa / ETF": "Merck & Company, Inc.",
       "Investing.com": "https://es.investing.com/search/?q=MRK.DE",
       "Divisa": "USD→EUR",
-      "Preu": 129.45,
+      "Preu": 130.3,
       "Estat 4H": "POST-CREU ▲",
-      "LSMA(89)": 129.87,
-      "ALMA(233)": 129.36,
-      "Dist. %": 0.4,
-      "StochRSI": 54.4
+      "LSMA(89)": 130.0,
+      "ALMA(233)": 129.39,
+      "Dist. %": 0.47,
+      "StochRSI": 56.2
     },
     {
       "Categoria": "INDEX",
@@ -315,6 +314,19 @@
       "StochRSI": 72.9
     },
     {
+      "Categoria": "XETRA MEGA CAP",
+      "Ticker": "XOM",
+      "Empresa / ETF": "ExxonMobil Holdings Corporation",
+      "Investing.com": "https://es.investing.com/search/?q=7DZ.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 155.15,
+      "Estat 4H": "PRE-CREU ▲",
+      "LSMA(89)": 148.23,
+      "ALMA(233)": 148.92,
+      "Dist. %": -0.46,
+      "StochRSI": 98.5
+    },
+    {
       "Categoria": "SECTORIALS",
       "Ticker": "XDW0.DE",
       "Empresa / ETF": "Xtr.(IE) - MSCI World Energy R",
@@ -342,29 +354,16 @@
     },
     {
       "Categoria": "XETRA MEGA CAP",
-      "Ticker": "XOM",
-      "Empresa / ETF": "ExxonMobil Holdings Corporation",
-      "Investing.com": "https://es.investing.com/search/?q=7DZ.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 153.91,
-      "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 147.75,
-      "ALMA(233)": 148.88,
-      "Dist. %": -0.76,
-      "StochRSI": 98.3
-    },
-    {
-      "Categoria": "XETRA MEGA CAP",
       "Ticker": "JNJ",
       "Empresa / ETF": "Johnson & Johnson",
       "Investing.com": "https://es.investing.com/search/?q=JNJ.DE",
       "Divisa": "USD→EUR",
-      "Preu": 243.18,
+      "Preu": 243.84,
       "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 238.17,
-      "ALMA(233)": 240.4,
-      "Dist. %": -0.93,
-      "StochRSI": 74.0
+      "LSMA(89)": 238.38,
+      "ALMA(233)": 240.49,
+      "Dist. %": -0.87,
+      "StochRSI": 77.8
     }
   ],
   "compressions": [
@@ -482,15 +481,15 @@
       "Empresa / ETF": "Pepsico, Inc.",
       "Investing.com": "https://es.investing.com/search/?q=PEP.DE",
       "Divisa": "USD→EUR",
-      "Preu": 131.44,
+      "Preu": 132.09,
       "Situació Preu": "Dins compressió",
       "Màx SC 1": 144.39,
       "Màx SC 2": 134.69,
       "Mín SV 1": 110.25,
       "Mín SV 2": 122.68,
-      "Rang %": 9.13,
-      "Dist. Mitj. %": 5.48,
-      "StochRSI": 83.7,
+      "Rang %": 9.09,
+      "Dist. Mitj. %": 5.55,
+      "StochRSI": 83.4,
       "Data Màx 2": "16/11/26",
       "Data Mín 2": "10/12/26"
     },
@@ -536,15 +535,15 @@
       "Empresa / ETF": "Deere & Company",
       "Investing.com": "https://es.investing.com/search/?q=DE.DE",
       "Divisa": "USD→EUR",
-      "Preu": 582.46,
+      "Preu": 584.2,
       "Situació Preu": "Dins compressió",
       "Màx SC 1": 632.58,
       "Màx SC 2": 630.91,
       "Mín SV 1": 495.95,
       "Mín SV 2": 559.35,
-      "Rang %": 12.28,
-      "Dist. Mitj. %": 0.79,
-      "StochRSI": 59.2,
+      "Rang %": 12.25,
+      "Dist. Mitj. %": 0.72,
+      "StochRSI": 56.6,
       "Data Màx 2": "12/11/26",
       "Data Mín 2": "19/10/26"
     },
