@@ -1,5 +1,5 @@
 {
-  "actualitzat": "30/12/2026 22:55 (CET)",
+  "actualitzat": "31/12/2026 14:13 (CET)",
   "total_actius": 363,
   "analitzats": 356,
   "sense_dades": [
@@ -12,11 +12,11 @@
     "TTFW.L"
   ],
   "fx_ultim": {
-    "USD": 1.0601,
-    "GBP": 0.8343,
-    "CHF": 0.9207,
-    "DKK": 7.4756,
-    "SEK": 11.2185
+    "USD": 1.0583,
+    "GBP": 0.8329,
+    "CHF": 0.9205,
+    "DKK": 7.4757,
+    "SEK": 11.2275
   },
   "parametres": {
     "divisa_base": "EUR (conversió horària OHLC)",
@@ -66,6 +66,19 @@
       "ALMA(233)": 4.54,
       "Dist. %": 0.03,
       "StochRSI": 97.4
+    },
+    {
+      "Categoria": "MATÈRIES PRIMES",
+      "Ticker": "AIGA.L",
+      "Empresa / ETF": "WISDOMTREE COMMODITY SECURITIES",
+      "Investing.com": "https://es.investing.com/search/?q=OD7U.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 5.89,
+      "Estat 4H": "CREU ALCISTA ▲",
+      "LSMA(89)": 5.91,
+      "ALMA(233)": 5.91,
+      "Dist. %": 0.05,
+      "StochRSI": 59.6
     },
     {
       "Categoria": "INDEX",
@@ -235,19 +248,6 @@
       "ALMA(233)": 563.83,
       "Dist. %": 0.98,
       "StochRSI": 91.4
-    },
-    {
-      "Categoria": "MATÈRIES PRIMES",
-      "Ticker": "AIGA.L",
-      "Empresa / ETF": "WISDOMTREE COMMODITY SECURITIES",
-      "Investing.com": "https://es.investing.com/search/?q=OD7U.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 5.86,
-      "Estat 4H": "PRE-CREU ▲",
-      "LSMA(89)": 5.91,
-      "ALMA(233)": 5.91,
-      "Dist. %": -0.04,
-      "StochRSI": 63.8
     },
     {
       "Categoria": "XETRA MEGA CAP",
@@ -433,15 +433,15 @@
       "Empresa / ETF": "AMUNDI CAC 40 ESG UCITS ETF Acc",
       "Investing.com": "https://es.investing.com/search/?q=C40.PA",
       "Divisa": "EUR",
-      "Preu": 148.3,
+      "Preu": 147.4,
       "Situació Preu": "Dins compressió",
       "Màx SC 1": 154.72,
       "Màx SC 2": 148.68,
       "Mín SV 1": 134.6,
       "Mín SV 2": 141.22,
-      "Rang %": 5.03,
-      "Dist. Mitj. %": 4.0,
-      "StochRSI": 82.6,
+      "Rang %": 5.06,
+      "Dist. Mitj. %": 4.06,
+      "StochRSI": 80.1,
       "Data Màx 2": "12/11/26",
       "Data Mín 2": "25/11/26"
     },
@@ -536,6 +536,24 @@
       "Data Mín 2": "14/10/26"
     },
     {
+      "Categoria": "MATÈRIES PRIMES",
+      "Ticker": "COFF.L",
+      "Empresa / ETF": "WISDOMTREE COMMODITY SECURITIES",
+      "Investing.com": "https://es.investing.com/search/?q=OD7B.DE",
+      "Divisa": "USD→EUR",
+      "Preu": 61.56,
+      "Situació Preu": "Dins compressió",
+      "Màx SC 1": 64.31,
+      "Màx SC 2": 63.84,
+      "Mín SV 1": 52.85,
+      "Mín SV 2": 54.13,
+      "Rang %": 15.77,
+      "Dist. Mitj. %": 6.04,
+      "StochRSI": 75.6,
+      "Data Màx 2": "22/10/26",
+      "Data Mín 2": "11/11/26"
+    },
+    {
       "Categoria": "XETRA GRAN CAP",
       "Ticker": "RBI.VI",
       "Empresa / ETF": "Raiffeisen Bank Internat. AG",
@@ -552,24 +570,6 @@
       "StochRSI": 97.9,
       "Data Màx 2": "11/11/26",
       "Data Mín 2": "25/11/26"
-    },
-    {
-      "Categoria": "MATÈRIES PRIMES",
-      "Ticker": "COFF.L",
-      "Empresa / ETF": "WISDOMTREE COMMODITY SECURITIES",
-      "Investing.com": "https://es.investing.com/search/?q=OD7B.DE",
-      "Divisa": "USD→EUR",
-      "Preu": 61.36,
-      "Situació Preu": "Dins compressió",
-      "Màx SC 1": 64.31,
-      "Màx SC 2": 63.84,
-      "Mín SV 1": 52.85,
-      "Mín SV 2": 54.13,
-      "Rang %": 15.83,
-      "Dist. Mitj. %": 5.65,
-      "StochRSI": 77.1,
-      "Data Màx 2": "22/10/26",
-      "Data Mín 2": "11/11/26"
     },
     {
       "Categoria": "XETRA GRAN CAP",
