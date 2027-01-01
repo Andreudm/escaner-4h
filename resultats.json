@@ -1,5 +1,5 @@
 {
-  "actualitzat": "01/01/2027 18:48 (CET)",
+  "actualitzat": "01/01/2027 22:50 (CET)",
   "total_actius": 363,
   "analitzats": 356,
   "sense_dades": [
@@ -351,7 +351,7 @@
       "LSMA(89)": 161.2,
       "ALMA(233)": 162.35,
       "Dist. %": -0.71,
-      "StochRSI": 57.2
+      "StochRSI": 57.1
     },
     {
       "Categoria": "XETRA MEGA CAP",
@@ -363,7 +363,7 @@
       "Estat 4H": "PRE-CREU ▲",
       "LSMA(89)": 238.38,
       "ALMA(233)": 240.49,
-      "Dist. %": -0.87,
+      "Dist. %": -0.88,
       "StochRSI": 77.8
     }
   ],
@@ -382,7 +382,7 @@
       "Mín SV 2": 42.9,
       "Rang %": 4.94,
       "Dist. Mitj. %": 4.43,
-      "StochRSI": 90.6,
+      "StochRSI": 90.5,
       "Data Màx 2": "12/11/26",
       "Data Mín 2": "25/11/26"
     },
@@ -430,13 +430,13 @@
       "Divisa": "EUR",
       "Preu": 12.28,
       "Situació Preu": "Trencant ↑",
-      "Màx SC 1": 14.1,
+      "Màx SC 1": 14.62,
       "Màx SC 2": 12.23,
       "Mín SV 1": 10.19,
       "Mín SV 2": 11.06,
       "Rang %": 9.53,
       "Dist. Mitj. %": 9.47,
-      "StochRSI": 56.1,
+      "StochRSI": 56.0,
       "Data Màx 2": "10/11/26",
       "Data Mín 2": "23/11/26"
     },
@@ -511,24 +511,6 @@
       "StochRSI": 62.2,
       "Data Màx 2": "05/11/26",
       "Data Mín 2": "18/09/26"
-    },
-    {
-      "Categoria": "XETRA GRAN CAP",
-      "Ticker": "RWE.DE",
-      "Empresa / ETF": "RWE AG I",
-      "Investing.com": "https://es.investing.com/search/?q=RWEG",
-      "Divisa": "EUR",
-      "Preu": 60.6,
-      "Situació Preu": "Dins compressió",
-      "Màx SC 1": 62.0,
-      "Màx SC 2": 60.96,
-      "Mín SV 1": 54.28,
-      "Mín SV 2": 54.52,
-      "Rang %": 10.63,
-      "Dist. Mitj. %": 3.61,
-      "StochRSI": 69.4,
-      "Data Màx 2": "23/09/26",
-      "Data Mín 2": "23/10/26"
     },
     {
       "Categoria": "XETRA MEGA CAP",
