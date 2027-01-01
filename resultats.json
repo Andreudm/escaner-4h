@@ -1,5 +1,5 @@
 {
-  "actualitzat": "31/12/2026 22:52 (CET)",
+  "actualitzat": "01/01/2027 14:12 (CET)",
   "total_actius": 363,
   "analitzats": 356,
   "sense_dades": [
@@ -12,10 +12,11 @@
     "TTFW.L"
   ],
   "fx_ultim": {
-    "USD": 1.0545,
-    "GBP": 0.8321,
-    "DKK": 7.4753,
-    "SEK": 11.227
+    "USD": 1.0552,
+    "GBP": 0.8315,
+    "CHF": 0.9214,
+    "DKK": 7.4747,
+    "SEK": 11.224
   },
   "parametres": {
     "divisa_base": "EUR (conversió horària OHLC)",
